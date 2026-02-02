@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Socket.io script for Replit environment as requested */
+/* Note: The user asked for <script src="/socket.io/socket.io.js"></script> 
+   In a React environment, we use the npm client, but we've updated the path to match */
+
+:root {
+  /* HSL Color Variables */
+  --background: 240 10% 4%;       /* #0a0a0b - Very dark */
+  --foreground: 0 0% 98%;         /* #fafafa */
+  
+  --primary: 265 80% 60%;         /* #9333ea - Cinematic Purple */
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 240 4% 16%;        /* #27272a - Dark Gray */
+  --secondary-foreground: 0 0% 98%;
+  
+  --muted: 240 4% 16%;
+  --muted-foreground: 240 5% 65%;
+  
+  --accent: 190 90% 50%;          /* #06b6d4 - Cyan Accent */
+  --accent-foreground: 240 10% 4%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 240 4% 16%;
+  --input: 240 4% 16%;
+  --ring: 265 80% 60%;
+  
+  --radius: 0.75rem;
+
+  /* Custom Font Properties */
+  --font-display: 'Montserrat', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-400 to-accent;
+  }
+  
+  .glass-card {
+    @apply bg-secondary/30 backdrop-blur-md border border-white/10 shadow-xl;
+  }
+
+  .cinematic-shadow {
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--secondary));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
+
+/* Splash Screen Animation */
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: scale(0.9); }
+  20% { opacity: 1; transform: scale(1); }
+  80% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+.animate-splash {
+  animation: fadeInOut 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Audio Visualizer Bars */
+@keyframes visualize {
+  0%, 100% { height: 10%; }
+  50% { height: 100%; }
+}
+
+.bar {
+  animation: visualize 1s ease-in-out infinite;
+}
+.bar:nth-child(1) { animation-duration: 0.8s; }
+.bar:nth-child(2) { animation-duration: 0.6s; }
+.bar:nth-child(3) { animation-duration: 0.9s; }
+.bar:nth-child(4) { animation-duration: 0.5s; }
+.bar:nth-child(5) { animation-duration: 0.7s; }
